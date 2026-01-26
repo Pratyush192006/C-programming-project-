@@ -1,0 +1,69 @@
+#include <stdio.h>
+int main() 
+{
+int n ,p[100][100],q[100][100],c[100][100], i, j,k=0;
+printf("enter the order of matrix :");
+scanf("%d",&n);
+printf("Enter the element of matrix p:\n");
+for(i=0;i<n;i++)
+{
+for(j=0;j<n;j++)
+{
+scanf("%d",&p[i][j]);
+}
+}
+printf("given matrix is :\n");
+for(i=0;i<n;i++)
+{
+for(j=0;j<n;j++)
+{
+printf("%3d",p[i][j]);
+}
+printf("\n");
+}
+//matrix ka transpose karne ke liye 
+for(i=0;i<n;i++)
+{
+for(j=0;j<n;j++)
+{
+q[j][i]=p[i][j];
+}
+}
+printf("Transpose matrix of given matruix:\n");
+for(i=0;i<n;i++)
+{
+for(j=0;j<n;j++)
+{
+printf("%3d",q[i][j]);
+}
+printf("\n");
+}
+printf("negative matrix of given matrix:\n ");
+for(i=0;i<n;i++)
+{
+for(j=0;j<n;j++)
+{
+c[i][j]=-p[i][j];
+printf("%3d",c[i][j]);
+}
+printf("\n");
+}
+for(i=0;i<n;i++)
+{
+for(j=0;j<n;j++)
+{
+if(q[i][j]==c[i][j])
+k++;
+else
+{
+break;
+i=n;
+}
+}
+}
+if(k==n*n)
+printf("Given matrix is skew syymetric matrix");
+else
+printf("Given matrix is not skew syymetric matrix");
+return 0;
+}
