@@ -1,0 +1,121 @@
+#include <stdio.h>
+#include <conio.h>
+void main()
+{
+int n,pin=1234,ch,am,p,r,k=0,newpin,i,dep;
+char ab;
+clrscr();
+printf("enter amount to want deposit:");
+scanf("%d",&p);
+clrscr();
+printf("message\nAapke account me %d/- jama kiye gye.\niss massage suvidha ke liye 1 se 5 ke beech rating de:",p);
+scanf("%d",&r);
+clrscr();
+for(i=1;i<=4;i++)
+{
+k++;
+if(k==4)
+{
+clrscr();
+for(int j=1;j<=10;j++)
+{
+int otp, user_otp;
+srand(time(0));          // Random seed
+otp = rand() % 9000 + 1000;   // 4-digit OTP (1000 to 9999)
+printf("Your OTP is: %d\n\n\n", otp);   // (Actual app me yeh SMS/Email hoga)
+int g;
+printf("OTP dalne ke liye 1 dabayen:");
+scanf("%d",&g);
+clrscr();
+printf("Enter OTP: ");
+scanf("%d", &user_otp);
+if(user_otp == otp)
+{
+printf("OTP Verified Successfully!\n");
+printf("\nenter 4 digit of  new pin:");
+scanf("%4d",&newpin);
+clrscr();
+pin=newpin;
+j=11;
+}
+else
+{
+printf("Invalid OTP!\n\n\a");
+printf("dubara otp ke liye 2 dabaye:");
+int h;
+scanf("%d",&h);
+j=1;
+clrscr();
+}
+}                
+}
+printf("Enter the 4 digit pin:");
+scanf("%4d",&n);
+clrscr();
+if (n==pin)
+{
+printf("Select Choice :\n");
+printf("1.Check Balance\n2.Cash Withdrawal \n3.deposit\n4.Exit");
+printf("\nSelect your choice:");
+scanf("%d",&ch);
+i=5;
+switch(ch) 
+{
+case 1:
+printf("\n\nTotal balance is %d/-",p);
+printf("\n\nkya aap vapas main menu me jana chahte ho(y/n):");
+scanf("%s",&ab);
+if(ab=='y')
+i=1;
+k=0;
+if(ab=='n')
+i=5;
+clrscr();
+break;
+case 2:
+printf("Enter amount to want Withdrawal: ");
+scanf("%d",&am);
+clrscr();
+if(am<=p)
+{
+p=p-am;
+printf("Message \n aapke account se %d/- nikale gye,shesh dhanrashi %d/-",am,p);
+}
+else
+printf("insufficient amount");
+printf("\n\nkya aap vapas main menu me jana chahte ho(y/n):");
+scanf("%s",&ab);
+if(ab=='y')
+i=1;
+k=0;
+if(ab=='n')
+i=5;
+clrscr();
+break;
+case 3:
+printf("Enter the amount to want deposit: ");
+scanf("%d",&dep);
+clrscr();
+p=p+dep;
+printf("Message\nTotal amount is :%d/-",p);
+printf("\n\nkya aap vapas main menu me jana chahte ho(y/n):");
+scanf("%s",&ab);
+if(ab=='y')
+i=1;
+k=0;
+if(ab=='n')
+i=5;
+clrscr();
+break;
+case 4:
+i=5;
+break;
+default :
+printf("\nPlease enter a correct choice!!!");
+}
+}
+else
+printf("INCORRECT PIN\n\a");
+}
+getch();
+}
