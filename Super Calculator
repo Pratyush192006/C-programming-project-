@@ -593,6 +593,7 @@ int main()
         //case 13 complete
         case 14:
         {
+          printf("Only applicable for integer roots..!!\n");
             int a,b,c,d,h,i;
             int m=2;
             char k;
