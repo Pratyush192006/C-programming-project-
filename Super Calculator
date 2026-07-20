@@ -5,6 +5,11 @@ int fact(int);
 int gcd(int,int);
 int main()
 {
+printf("\nNOTE:\n");
+printf("- This program uses system(\"clear\") to clear the screen.\n");
+printf("- It works on Linux/macOS.\n");
+printf("- On Windows, replace it with system(\"cls\").\n");
+printf("- Some online compilers may not support system() calls.\n\n");
     int n,i;
     char t;
     printf("\tSUPER CALCULATOR\n\n");
